@@ -1,3 +1,33 @@
 <resources>
     <string name="app_name">ToDone</string>
+
+    <!-- Top level navigation -->
+    <string name="nav_tasks_title">My Tasks</string>
+    <string name="nav_tasks_short">Tasks</string>
+    <string name="nav_clock_title">Clock</string>
+    <string name="nav_clock_short">Clock</string>
+    <string name="nav_focus_title">Focus</string>
+    <string name="nav_focus_short">Focus</string>
+
+    <!-- Placeholder content -->
+    <string name="tasks_empty">Nothing to do yet</string>
+    <string name="clock_placeholder">Clock, stopwatch and timer</string>
+    <string name="focus_placeholder">Pomodoro focus timer</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_1_title">Built to keep you on track.</string>
+    <string name="onboarding_1_body">Simple checklists with smart reminders baked in.</string>
+    <string name="onboarding_2_title">Time on your terms</string>
+    <string name="onboarding_2_body">A minimalist clean clock, stopwatch and timer, ready whenever you are.</string>
+    <string name="onboarding_3_title">Stay focused, on the clock</string>
+    <string name="onboarding_3_body">Cruise through your checklists with a simple timer or a pomodoro timer.</string>
+    <string name="onboarding_reminder_title">Reminder</string>
+    <string name="onboarding_reminder_body">Hey ! Don’t forget to take the dog for a walk.</string>
+    <string name="onboarding_task_dog">Take the dog for a walk</string>
+    <string name="onboarding_task_laundry">Do the laundry</string>
+    <string name="onboarding_task_physics">Finish physics homework</string>
+    <string name="onboarding_task_plants">Water the plants</string>
+    <string name="onboarding_task_chemistry">Finish chemistry homework</string>
+    <string name="onboarding_min">min</string>
 </resources>
