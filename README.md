@@ -1,36 +1,66 @@
 # ToDone
 
 A not-so-simple to-do app for Android. It started out as a plain checklist and grew a clock,
-stopwatch, timer and pomodoro focus mode, so you can plan the work and time the work in one place.
+stopwatch, classic timer and pomodoro focus mode, so you can plan the work and time the work in
+one place.
 
 Built with Kotlin, Jetpack Compose and Material 3, following MVVM.
 
 ## Screenshots
 
-Design reference from the Figma file (live screenshots are added as each feature lands).
+These are the Figma design references the screens were built from. Live screenshots can be added
+next to them in `docs/screenshots/`.
+
+**Launch**
 
 | Splash | Onboarding 1 | Onboarding 2 | Onboarding 3 |
 | :---: | :---: | :---: | :---: |
 | ![Splash](docs/screenshots/design-splash.png) | ![Onboarding 1](docs/screenshots/design-onboarding-1.png) | ![Onboarding 2](docs/screenshots/design-onboarding-2.png) | ![Onboarding 3](docs/screenshots/design-onboarding-3.png) |
 
-| Tasks | Clock |
+**Tasks**
+
+| List | Selection mode | Add task | Edit task |
+| :---: | :---: | :---: | :---: |
+| ![Task list](docs/screenshots/design-tasks.png) | ![Selection mode](docs/screenshots/design-tasks-selection.png) | ![Add task](docs/screenshots/design-tasks-add.png) | ![Edit task](docs/screenshots/design-tasks-edit.png) |
+
+**Clock**
+
+| Clock | Stopwatch |
 | :---: | :---: |
-| ![Tasks](docs/screenshots/design-tasks.png) | ![Clock](docs/screenshots/design-clock.png) |
+| ![Clock](docs/screenshots/design-clock.png) | ![Stopwatch](docs/screenshots/design-stopwatch.png) |
+
+**Focus**
+
+| Setup | Classic timer | Pomodoro | Work session | Break |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Focus setup](docs/screenshots/design-focus-setup.png) | ![Classic timer](docs/screenshots/design-focus-classic.png) | ![Pomodoro](docs/screenshots/design-focus-pomodoro.png) | ![Work session](docs/screenshots/design-focus-run-work.png) | ![Break](docs/screenshots/design-focus-run-relax.png) |
 
 ## Features
 
-- **Tasks** – checklist with important, recurring and auto-delete options, multi-select delete.
-- **Clock** – minimalist digital clock, stopwatch and timer.
-- **Focus** – pomodoro timer with configurable work / break lengths and sets.
-- First-launch onboarding, dark-first theme taken from the design.
+- **Tasks**
+  - Checklist with pending tasks first and completed ones struck through below.
+  - Important star, recurring (daily / weekly / monthly) and auto-delete flags per task.
+  - Add and edit dialogs, with a confirmation before discarding unsaved changes.
+  - Long-press for selection mode, with "Select All" and delete-with-confirmation.
+- **Clock**
+  - Digital clock with date and time zone, and a warning when the device time zone is not automatic.
+  - Stopwatch with start, pause and reset.
+  - Dim mode, a colour palette and press-and-hold full screen, including a landscape layout.
+- **Focus**
+  - Three steps: pick tasks, pick a classic timer or a pomodoro, adjust it.
+  - Pomodoro wizard for work, short break, long break, sessions per set and number of sets.
+  - Saved presets, and a run screen with pause, resume, stop and ticking off tasks as you go.
+- First-launch onboarding and a dark-first theme taken from the design.
 
-Status: the foundation (theme, navigation, data layer, onboarding) is in place; Tasks, Clock and
-Focus currently show placeholder content while each feature is built on its own branch.
+Known gaps: nothing sounds or notifies when a focus timer finishes, recurring tasks and
+auto-delete are stored but not yet scheduled to act, and the digital font from the design is
+replaced by the platform monospace font.
 
 ## Architecture
 
 Single-activity, MVVM, unidirectional data flow. Each screen has one `ViewModel` that exposes a
 `StateFlow` of UI state; composables render that state and send events back as function calls.
+Screens that drive a modal (add / edit task) get their own ViewModel for it.
 
 ```mermaid
 flowchart TD
@@ -39,27 +69,43 @@ flowchart TD
     Root --> Splash[SplashScreen]
     Root --> Onboarding[OnboardingScreen]
     Root --> Main[MainScreen<br/>header + pager]
-    Main --> Tasks[TasksScreen] --> TasksVM[TasksViewModel]
+
+    Main --> Tasks[TasksScreen] --> TasksVM[TasksViewModel<br/>TodoScreenState]
+    Tasks --> NewVM[NewTaskViewModel]
+    Tasks --> EditVM[EditTaskViewModel]
     Main --> Clock[ClockScreen] --> ClockVM[ClockViewModel]
+    Clock --> StopVM[StopwatchViewModel]
     Main --> Focus[FocusScreen] --> FocusVM[FocusViewModel]
-    TasksVM --> TaskRepo[TaskRepository]
+    Focus --> TimerVM[TimerViewModel]
+    Focus --> PomoVM[PomodoroViewModel]
+
+    TasksVM & NewVM & EditVM & FocusVM --> TaskRepo[TaskRepository]
+    FocusVM --> PresetRepo[PresetRepository]
     AppVM --> OnboardingRepo[OnboardingRepository]
+    ClockVM & StopVM --> ClockSrc[ClockSource]
+    TimerVM & PomoVM --> TimeSrc[ElapsedTimeSource]
+
     TaskRepo --> Room[(Room database)]
-    OnboardingRepo --> DataStore[(DataStore)]
+    PresetRepo & OnboardingRepo --> DataStore[(DataStore)]
 ```
+
+Time-dependent code (clock, stopwatch, timer, pomodoro) reads time through `ClockSource` /
+`ElapsedTimeSource`, so tests drive it with a fake instead of waiting.
 
 ### Package layout (`com.apep.todone`)
 
 | Package | Contents |
 | --- | --- |
-| `domain.model` | Plain Kotlin models: `Task`, `Time`, `Timer`, `Pomodoro` |
+| `domain.model` | Plain Kotlin models: `Task`, `Time`, `Timer`, `Pomodoro` (and its `steps()`) |
 | `data.local` | Room entity, DAO and database |
 | `data.repository` | `TaskRepository` interface and its Room implementation |
-| `data.preferences` | `OnboardingRepository` (DataStore) |
-| `tasks` / `clock` / `focus` | One package per feature: screen composable + ViewModel (+ state) |
+| `data.preferences` | `OnboardingRepository` and `PresetRepository` (DataStore) |
+| `tasks` | Task list, selection mode, add / edit dialogs, `TodoScreenState` |
+| `clock` | Clock and stopwatch screens, ViewModels, `ClockSource` |
+| `focus` | Setup, run screen, dialogs, `FocusViewModel`, `TimerViewModel`, `PomodoroViewModel` |
 | `onboarding` | Splash, onboarding pages and the root `AppViewModel` |
 | `ui.theme` | Colours, typography, shapes, spacing, `ToDoneTheme` |
-| `ui.components` | Shared composables (buttons, checkbox, carousel indicator) |
+| `ui.components` | Shared composables (buttons, checkbox, dialog, number wheel, status icons) |
 | `ui.navigation` | Root composable, top-level header and pager |
 | `ui` | `ToDoneViewModelFactory` |
 
@@ -93,8 +139,11 @@ Full check, as run before every pull request:
 ./gradlew build test
 ```
 
+Reports are written to `app/build/reports/tests/testDebugUnitTest/index.html`.
+
 ## Contributing
 
 Branch from `development`, one feature per branch, and open pull requests into `development`.
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)
-(`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Every feature ships with unit tests.
+(`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Every feature ships with unit tests, and public
+classes carry KDoc.

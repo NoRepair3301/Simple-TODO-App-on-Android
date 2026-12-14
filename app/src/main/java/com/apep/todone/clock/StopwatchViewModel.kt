@@ -66,6 +66,7 @@ class StopwatchViewModel(
 
     private val core = MutableStateFlow(Core())
 
+    /** The stopwatch reading; refreshes every [tickMillis] while running and observed. */
     val uiState: StateFlow<StopwatchUiState> = core
         .flatMapLatest { core ->
             if (core.status == StopwatchStatus.RUNNING) {

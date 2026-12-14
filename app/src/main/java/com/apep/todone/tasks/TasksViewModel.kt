@@ -34,6 +34,7 @@ class TasksViewModel(private val repository: TaskRepository) : ViewModel() {
 
     private val screenState = MutableStateFlow<TodoScreenState>(TodoScreenState.Default)
 
+    /** The task list together with the current [TodoScreenState]. */
     val uiState: StateFlow<TasksUiState> =
         combine(repository.observeTasks(), screenState) { tasks, state ->
             TasksUiState(tasks = tasks.sortedBy { it.isDone }, screenState = state)
