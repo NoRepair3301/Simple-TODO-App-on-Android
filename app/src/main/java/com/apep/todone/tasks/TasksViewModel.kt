@@ -8,15 +8,26 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Everything the Tasks screen renders. */
+/**
+ * Everything the Tasks screen renders.
+ *
+ * [tasks] lists the pending tasks first and the completed ones after them.
+ */
 data class TasksUiState(
     val tasks: List<Task> = emptyList(),
     val screenState: TodoScreenState = TodoScreenState.Default,
-)
+) {
+    /** Tasks that still need doing. */
+    val pending: List<Task> get() = tasks.filterNot { it.isDone }
+
+    /** Tasks that have been checked off. */
+    val completed: List<Task> get() = tasks.filter { it.isDone }
+}
 
 /** ViewModel of the Tasks screen: exposes the task list and drives the [TodoScreenState] machine. */
 class TasksViewModel(private val repository: TaskRepository) : ViewModel() {
@@ -24,7 +35,9 @@ class TasksViewModel(private val repository: TaskRepository) : ViewModel() {
     private val screenState = MutableStateFlow<TodoScreenState>(TodoScreenState.Default)
 
     val uiState: StateFlow<TasksUiState> =
-        combine(repository.observeTasks(), screenState, ::TasksUiState)
+        combine(repository.observeTasks(), screenState) { tasks, state ->
+            TasksUiState(tasks = tasks.sortedBy { it.isDone }, screenState = state)
+        }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), TasksUiState())
 
     /** Checks or unchecks [task]. */
@@ -33,10 +46,12 @@ class TasksViewModel(private val repository: TaskRepository) : ViewModel() {
         viewModelScope.launch { repository.setTaskDone(id, isDone) }
     }
 
+    /** Opens the "Add Task" dialog. */
     fun startAddTask() {
         screenState.value = TodoScreenState.AddTask
     }
 
+    /** Opens the dialog for the task with [taskId]. */
     fun startEditTask(taskId: Long) {
         screenState.value = TodoScreenState.EditTask(taskId)
     }
@@ -58,6 +73,27 @@ class TasksViewModel(private val repository: TaskRepository) : ViewModel() {
         }
     }
 
+    /** Ticks every task while in selection mode, or clears the ticks if all are already ticked. */
+    fun toggleSelectAll() {
+        if (screenState.value !is TodoScreenState.SelectionMode) return
+        viewModelScope.launch {
+            val allIds = repository.observeTasks().first().mapNotNull { it.taskId }.toSet()
+            screenState.update { state ->
+                if (state is TodoScreenState.SelectionMode) {
+                    val everythingSelected = allIds.isNotEmpty() && state.selectedTaskIds.containsAll(allIds)
+                    state.copy(selectedTaskIds = if (everythingSelected) emptySet() else allIds)
+                } else {
+                    state
+                }
+            }
+        }
+    }
+
+    /** Asks for confirmation before deleting the single task with [taskId] (from its edit dialog). */
+    fun requestDelete(taskId: Long) {
+        screenState.value = TodoScreenState.DeleteConfirmation(setOf(taskId))
+    }
+
     /** Asks for confirmation before deleting the current selection; does nothing if it is empty. */
     fun requestDeleteSelected() {
         val state = screenState.value
@@ -71,12 +107,6 @@ class TasksViewModel(private val repository: TaskRepository) : ViewModel() {
         val state = screenState.value as? TodoScreenState.DeleteConfirmation ?: return
         screenState.value = TodoScreenState.Default
         viewModelScope.launch { repository.deleteTasks(state.taskIds) }
-    }
-
-    /** Saves [task] (insert or update) and returns to the list. */
-    fun saveTask(task: Task) {
-        screenState.value = TodoScreenState.Default
-        viewModelScope.launch { repository.saveTask(task) }
     }
 
     /** Leaves whatever sub-state is active and returns to the plain list. */

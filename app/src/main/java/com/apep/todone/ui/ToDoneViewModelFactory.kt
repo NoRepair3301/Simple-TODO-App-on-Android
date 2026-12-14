@@ -8,9 +8,11 @@ import com.apep.todone.ToDoneApplication
 import com.apep.todone.clock.ClockViewModel
 import com.apep.todone.focus.FocusViewModel
 import com.apep.todone.onboarding.AppViewModel
+import com.apep.todone.tasks.EditTaskViewModel
+import com.apep.todone.tasks.NewTaskViewModel
 import com.apep.todone.tasks.TasksViewModel
 
-private fun CreationExtras.application(): ToDoneApplication =
+internal fun CreationExtras.application(): ToDoneApplication =
     this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as ToDoneApplication
 
 /**
@@ -22,6 +24,12 @@ private fun CreationExtras.application(): ToDoneApplication =
 val ToDoneViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
     initializer { AppViewModel(application().container.onboardingRepository) }
     initializer { TasksViewModel(application().container.taskRepository) }
+    initializer { NewTaskViewModel(application().container.taskRepository) }
     initializer { ClockViewModel() }
     initializer { FocusViewModel() }
+}
+
+/** Factory for an [EditTaskViewModel] bound to the task with [taskId]. */
+fun editTaskViewModelFactory(taskId: Long): ViewModelProvider.Factory = viewModelFactory {
+    initializer { EditTaskViewModel(application().container.taskRepository, taskId) }
 }

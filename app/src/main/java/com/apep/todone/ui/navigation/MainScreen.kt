@@ -50,7 +50,12 @@ fun MainScreen(modifier: Modifier = Modifier) {
         HorizontalPager(state = pagerState, modifier = Modifier.weight(1f)) { page ->
             when (destinations[page]) {
                 TopLevelDestination.Tasks ->
-                    TasksScreen(viewModel<TasksViewModel>(factory = ToDoneViewModelFactory))
+                    TasksScreen(
+                        viewModel = viewModel<TasksViewModel>(factory = ToDoneViewModelFactory),
+                        onFocusTask = {
+                            scope.launch { pagerState.animateScrollToPage(TopLevelDestination.Focus.ordinal) }
+                        },
+                    )
                 TopLevelDestination.Clock ->
                     ClockScreen(viewModel<ClockViewModel>(factory = ToDoneViewModelFactory))
                 TopLevelDestination.Focus ->
