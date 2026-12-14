@@ -62,6 +62,7 @@ class ClockViewModel(private val source: ClockSource) : ViewModel() {
         }
     }
 
+    /** The clock and its display options; ticks once a second while something observes it. */
     val uiState: StateFlow<ClockUiState> = combine(local, ticks) { local, now ->
         ClockUiState(
             mode = local.mode,
@@ -82,6 +83,7 @@ class ClockViewModel(private val source: ClockSource) : ViewModel() {
     /** Whether the Clock is in full-screen mode; the shell hides its chrome while `true`. */
     val isFullScreen: StateFlow<Boolean> = fullScreen.asStateFlow()
 
+    /** Switches between the clock and the stopwatch. */
     fun selectMode(mode: ClockMode) {
         local.update { it.copy(mode = mode) }
     }
@@ -91,6 +93,7 @@ class ClockViewModel(private val source: ClockSource) : ViewModel() {
         local.update { it.copy(accent = ClockAccent.entries[(it.accent.ordinal + 1) % ClockAccent.entries.size]) }
     }
 
+    /** Turns the dimmed night display on or off. */
     fun toggleDim() {
         local.update { it.copy(isDimmed = !it.isDimmed) }
     }

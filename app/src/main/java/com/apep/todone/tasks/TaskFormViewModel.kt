@@ -32,10 +32,13 @@ abstract class TaskFormViewModel(
         }
     }
 
+    /** Updates the task label. */
     fun onLabelChange(label: String) = updateDraft { it.copy(label = label) }
 
+    /** Updates the task description. */
     fun onDescriptionChange(description: String) = updateDraft { it.copy(description = description) }
 
+    /** Marks the task important, or removes the mark. */
     fun toggleImportant() = updateDraft { it.copy(isImportant = !it.isImportant) }
 
     /** Turns recurrence on or off; recurring tasks cannot auto-delete, so that switches off. */
