@@ -2,6 +2,8 @@ package com.apep.todone
 
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
+import com.apep.todone.clock.ClockSource
+import com.apep.todone.clock.SystemClockSource
 import com.apep.todone.data.local.ToDoneDatabase
 import com.apep.todone.data.preferences.DataStoreOnboardingRepository
 import com.apep.todone.data.preferences.OnboardingRepository
@@ -22,6 +24,8 @@ class AppContainer(context: Context) {
     private val database: ToDoneDatabase by lazy { ToDoneDatabase.create(appContext) }
 
     val taskRepository: TaskRepository by lazy { RoomTaskRepository(database.taskDao()) }
+
+    val clockSource: ClockSource by lazy { SystemClockSource(appContext) }
 
     val onboardingRepository: OnboardingRepository by lazy {
         DataStoreOnboardingRepository(appContext.settingsDataStore)
