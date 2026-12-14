@@ -11,7 +11,6 @@
 
     <!-- Placeholder content -->
     <string name="tasks_empty">Nothing to do yet</string>
-    <string name="focus_placeholder">Pomodoro focus timer</string>
 
     <!-- Tasks -->
     <string name="tasks_add">Add Task</string>
@@ -52,6 +51,57 @@
     </plurals>
     <string name="task_delete_confirm">Yes, Delete</string>
 
+    <!-- Focus -->
+    <string name="focus_step1_title">Step 1:</string>
+    <string name="focus_step1_body">Create new tasks or add pending tasks for the upcoming focus session.</string>
+    <string name="focus_add_task">Add task</string>
+    <string name="focus_edit_tasks">Edit Tasks</string>
+    <string name="focus_step2_title">Step 2:</string>
+    <string name="focus_step2_body">Select the type of timer you want to use. (Classic or Pomodoro)</string>
+    <string name="focus_classic_timer">Classic Timer</string>
+    <string name="focus_pomodoro_timer">Pomodoro Timer</string>
+    <string name="focus_step3_title">Step 3:</string>
+    <string name="focus_step3_body">Adjust your timer.</string>
+    <string name="focus_edit_timer">Edit Timer</string>
+    <string name="focus_edit_classic_timer">Edit Classic Timer</string>
+    <string name="focus_edit_pomodoro_timer">Edit Pomodoro Timer</string>
+    <string name="focus_my_presets">My Presets</string>
+    <string name="focus_go">Go !</string>
+    <string name="focus_hrs">hrs</string>
+    <string name="focus_min">min</string>
+    <string name="focus_sec">sec</string>
+    <string name="focus_per_set">/set</string>
+    <string name="focus_sets">sets</string>
+    <string name="focus_remove_preset">Remove preset</string>
+    <string name="focus_add_tasks_title">Add pending tasks</string>
+    <string name="focus_new_task_title">Create a task</string>
+    <string name="focus_new_task_hint">Enter task label</string>
+    <string name="focus_new_task_add">Add</string>
+    <string name="focus_proceed">Proceed</string>
+    <string name="focus_back">Back</string>
+    <string name="focus_no_pending_tasks">No pending tasks yet.</string>
+    <string name="focus_set_timer">Set Timer</string>
+    <string name="focus_save_preset">Add Preset</string>
+    <string name="focus_set_pomodoro">Set Pomodoro Timer</string>
+    <string name="focus_wizard_step">Step %1$d</string>
+    <string name="focus_wizard_work">Enter the duration of work (minutes).</string>
+    <string name="focus_wizard_short_break">Enter the duration of break between each work session (minutes).</string>
+    <string name="focus_wizard_long_break">Enter the duration of break between each work set (minutes).</string>
+    <string name="focus_wizard_sessions">Enter the number of work sessions in each set.</string>
+    <string name="focus_wizard_sets">Enter the number of sets you want to do.</string>
+    <string name="focus_run_set">Set: %1$s</string>
+    <string name="focus_run_session">Session: %1$s</string>
+    <string name="focus_run_break">Break: %1$s</string>
+    <string name="focus_run_focus">FOCUS</string>
+    <string name="focus_run_work">WORK</string>
+    <string name="focus_run_relax">RELAX</string>
+    <string name="focus_run_paused">PAUSED</string>
+    <string name="focus_run_time_up">TIME UP</string>
+    <string name="focus_run_pause">Pause</string>
+    <string name="focus_run_resume">Resume</string>
+    <string name="focus_run_stop">Stop</string>
+    <string name="focus_run_done">Done</string>
+    <string name="focus_run_progress">Progress</string>
     <!-- Clock -->
     <string name="clock_timezone_alert">Your time is not set to match your time zone. Tap to DISMISS this alert.</string>
     <string name="clock_timezone_warning">Time zone does not match</string>

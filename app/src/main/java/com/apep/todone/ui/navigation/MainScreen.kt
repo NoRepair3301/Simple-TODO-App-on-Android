@@ -25,6 +25,8 @@ import com.apep.todone.clock.ClockViewModel
 import com.apep.todone.clock.StopwatchViewModel
 import com.apep.todone.focus.FocusScreen
 import com.apep.todone.focus.FocusViewModel
+import com.apep.todone.focus.PomodoroViewModel
+import com.apep.todone.focus.TimerViewModel
 import com.apep.todone.tasks.TasksScreen
 import com.apep.todone.tasks.TasksViewModel
 import com.apep.todone.ui.ToDoneViewModelFactory
@@ -42,6 +44,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
         pageCount = { destinations.size },
     )
     val scope = rememberCoroutineScope()
+    val focusViewModel = viewModel<FocusViewModel>(factory = ToDoneViewModelFactory)
     val clockViewModel = viewModel<ClockViewModel>(factory = ToDoneViewModelFactory)
     val clockFullScreen by clockViewModel.isFullScreen.collectAsStateWithLifecycle()
     val fullScreen = clockFullScreen && pagerState.currentPage == TopLevelDestination.Clock.ordinal
@@ -70,7 +73,8 @@ fun MainScreen(modifier: Modifier = Modifier) {
                 TopLevelDestination.Tasks ->
                     TasksScreen(
                         viewModel = viewModel<TasksViewModel>(factory = ToDoneViewModelFactory),
-                        onFocusTask = {
+                        onFocusTask = { taskId ->
+                            focusViewModel.focusOnTask(taskId)
                             scope.launch { pagerState.animateScrollToPage(TopLevelDestination.Focus.ordinal) }
                         },
                     )
@@ -80,7 +84,11 @@ fun MainScreen(modifier: Modifier = Modifier) {
                         stopwatchViewModel = viewModel<StopwatchViewModel>(factory = ToDoneViewModelFactory),
                     )
                 TopLevelDestination.Focus ->
-                    FocusScreen(viewModel<FocusViewModel>(factory = ToDoneViewModelFactory))
+                    FocusScreen(
+                        viewModel = focusViewModel,
+                        timerViewModel = viewModel<TimerViewModel>(factory = ToDoneViewModelFactory),
+                        pomodoroViewModel = viewModel<PomodoroViewModel>(factory = ToDoneViewModelFactory),
+                    )
             }
         }
     }
