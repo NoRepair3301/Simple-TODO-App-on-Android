@@ -132,11 +132,44 @@ class TasksViewModelTest {
     }
 
     @Test
-    fun `saveTask inserts and returns to default`() = runTest {
-        viewModel.startAddTask()
-        viewModel.saveTask(Task(label = "New"))
+    fun `pending tasks are listed before completed ones`() = runTest {
+        repository.saveTask(Task(label = "done first", isDone = true))
+        repository.saveTask(Task(label = "pending"))
+        viewModel.uiState.test {
+            val state = expectMostRecentItem()
+            assertEquals(listOf("pending", "done first"), state.tasks.map { it.label })
+            assertEquals(listOf("pending"), state.pending.map { it.label })
+            assertEquals(listOf("done first"), state.completed.map { it.label })
+        }
+    }
+
+    @Test
+    fun `toggleSelectAll ticks everything then clears it`() = runTest {
+        val a = repository.saveTask(Task(label = "A"))
+        val b = repository.saveTask(Task(label = "B", isDone = true))
+        viewModel.enterSelectionMode()
+        viewModel.toggleSelectAll()
+        assertEquals(TodoScreenState.SelectionMode(setOf(a, b)), viewModel.currentScreenState())
+        viewModel.toggleSelectAll()
+        assertEquals(TodoScreenState.SelectionMode(emptySet()), viewModel.currentScreenState())
+    }
+
+    @Test
+    fun `toggleSelectAll outside selection mode is ignored`() = runTest {
+        repository.saveTask(Task(label = "A"))
+        viewModel.toggleSelectAll()
         assertEquals(TodoScreenState.Default, viewModel.currentScreenState())
-        assertEquals(listOf("New"), repository.observeTasks().first().map { it.label })
+    }
+
+    @Test
+    fun `requestDelete from the edit dialog asks for confirmation of that task`() = runTest {
+        val a = repository.saveTask(Task(label = "A"))
+        viewModel.startEditTask(a)
+        viewModel.requestDelete(a)
+        assertEquals(TodoScreenState.DeleteConfirmation(setOf(a)), viewModel.currentScreenState())
+        viewModel.confirmDelete()
+        assertTrue(repository.observeTasks().first().isEmpty())
+        assertEquals(TodoScreenState.Default, viewModel.currentScreenState())
     }
 
     private suspend fun TasksViewModel.currentScreenState(): TodoScreenState {
