@@ -17,6 +17,7 @@ import com.apep.todone.ui.theme.ToDoneTheme
  * Pill-shaped call-to-action button (48dp tall, fully rounded) used across the app.
  *
  * @param containerColor Background; defaults to the primary blue.
+ * @param content Button label; defaults to [text] in the standard label style.
  */
 @Composable
 fun ToDoneButton(
@@ -26,6 +27,9 @@ fun ToDoneButton(
     enabled: Boolean = true,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
+    content: @Composable () -> Unit = {
+        Text(text = text, style = MaterialTheme.typography.labelLarge)
+    },
 ) {
     Button(
         onClick = onClick,
@@ -39,7 +43,7 @@ fun ToDoneButton(
             contentColor = contentColor,
         ),
     ) {
-        Text(text = text, style = MaterialTheme.typography.labelLarge)
+        content()
     }
 }
 

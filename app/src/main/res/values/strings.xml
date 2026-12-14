@@ -14,6 +14,45 @@
     <string name="clock_placeholder">Clock, stopwatch and timer</string>
     <string name="focus_placeholder">Pomodoro focus timer</string>
 
+    <!-- Tasks -->
+    <string name="tasks_add">Add Task</string>
+    <string name="tasks_select_all">Select All</string>
+    <string name="tasks_deselect_all">Deselect All</string>
+    <string name="tasks_delete">Delete</string>
+    <string name="tasks_selected_count">%1$d selected</string>
+    <string name="task_dialog_label_hint">Task label</string>
+    <string name="task_dialog_description_hint">Description (optional)</string>
+    <string name="task_dialog_close">Close</string>
+    <string name="task_dialog_edit">Edit Task</string>
+    <string name="task_dialog_focus">Focus Task</string>
+    <string name="task_dialog_non_recurring">Non Recurring*</string>
+    <string name="task_dialog_recurring_daily">Daily*</string>
+    <string name="task_dialog_recurring_weekly">Weekly*</string>
+    <string name="task_dialog_recurring_monthly">Monthly*</string>
+    <string name="task_dialog_auto_delete_off">Auto delete off**</string>
+    <string name="task_dialog_auto_delete_on">Auto delete on**</string>
+    <string name="task_dialog_mark_prefix">Mark As </string>
+    <string name="task_dialog_important">IMPORTANT</string>
+    <string name="task_dialog_unimportant">UN - IMPORTANT</string>
+    <string name="task_dialog_mark_done">Mark As Done</string>
+    <string name="task_dialog_mark_not_done">Mark As Not Done</string>
+    <string name="task_dialog_add">Add Task</string>
+    <string name="task_dialog_save">Save Changes</string>
+    <string name="task_dialog_delete">Delete Task</string>
+    <string name="task_dialog_footnote_recurring">*Recurring tasks automatically add the task to pending list after a period of time which can be set, hold the recurring button to set the repetition period.</string>
+    <string name="task_dialog_footnote_auto_delete">**Tasks with auto delete on are deleted automatically after 24 hours, recurring tasks are automatically set to auto delete off.</string>
+    <string name="task_icon_important">Important</string>
+    <string name="task_icon_recurring">Recurring</string>
+    <string name="task_icon_auto_delete">Auto delete</string>
+    <string name="task_discard_title">Are you sure you want to cancel ?</string>
+    <string name="task_discard_return">No, Return</string>
+    <string name="task_discard_confirm">Yes, Cancel</string>
+    <plurals name="task_delete_title">
+        <item quantity="one">Delete this task?</item>
+        <item quantity="other">Delete these %1$d tasks?</item>
+    </plurals>
+    <string name="task_delete_confirm">Yes, Delete</string>
+
     <!-- Onboarding -->
     <string name="onboarding_get_started">Get Started</string>
     <string name="onboarding_1_title">Built to keep you on track.</string>
