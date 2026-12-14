@@ -48,14 +48,14 @@ import java.util.UUID
 /**
  * Stateful entry point of the Tasks screen.
  *
- * @param onFocusTask Called when "Focus Task" is pressed in a task's dialog, so the shell can move
- * to the Focus screen.
+ * @param onFocusTask Called with the task's id when "Focus Task" is pressed in its dialog, so the
+ * shell can add it to the focus session and move to the Focus screen.
  */
 @Composable
 fun TasksScreen(
     viewModel: TasksViewModel,
     modifier: Modifier = Modifier,
-    onFocusTask: () -> Unit = {},
+    onFocusTask: (taskId: Long) -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val screenState = state.screenState
@@ -97,7 +97,7 @@ fun TasksScreen(
                 ),
                 onFocusTask = {
                     viewModel.cancel()
-                    onFocusTask()
+                    onFocusTask(screenState.taskId)
                 },
                 onDelete = { viewModel.requestDelete(screenState.taskId) },
                 onDismiss = viewModel::cancel,
