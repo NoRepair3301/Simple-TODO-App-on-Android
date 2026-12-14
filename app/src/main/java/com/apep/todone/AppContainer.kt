@@ -2,6 +2,8 @@ package com.apep.todone
 
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
+import com.apep.todone.clock.ClockSource
+import com.apep.todone.clock.SystemClockSource
 import com.apep.todone.data.local.ToDoneDatabase
 import com.apep.todone.data.preferences.DataStoreOnboardingRepository
 import com.apep.todone.data.preferences.DataStorePresetRepository
@@ -30,6 +32,7 @@ class AppContainer(context: Context) {
     val presetRepository: PresetRepository by lazy { DataStorePresetRepository(appContext.settingsDataStore) }
 
     val elapsedTimeSource: ElapsedTimeSource = SystemElapsedTimeSource
+    val clockSource: ClockSource by lazy { SystemClockSource(appContext) }
 
     val onboardingRepository: OnboardingRepository by lazy {
         DataStoreOnboardingRepository(appContext.settingsDataStore)

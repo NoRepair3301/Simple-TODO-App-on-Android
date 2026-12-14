@@ -11,7 +11,6 @@
 
     <!-- Placeholder content -->
     <string name="tasks_empty">Nothing to do yet</string>
-    <string name="clock_placeholder">Clock, stopwatch and timer</string>
 
     <!-- Tasks -->
     <string name="tasks_add">Add Task</string>
@@ -103,6 +102,17 @@
     <string name="focus_run_stop">Stop</string>
     <string name="focus_run_done">Done</string>
     <string name="focus_run_progress">Progress</string>
+    <!-- Clock -->
+    <string name="clock_timezone_alert">Your time is not set to match your time zone. Tap to DISMISS this alert.</string>
+    <string name="clock_timezone_warning">Time zone does not match</string>
+    <string name="clock_fullscreen_hint">Press and hold to enter full screen, press and hold to bring it back</string>
+    <string name="clock_dim">Dim screen</string>
+    <string name="clock_palette">Change colour</string>
+    <string name="clock_mode_clock">Clock</string>
+    <string name="clock_mode_stopwatch">Stopwatch</string>
+    <string name="stopwatch_start">Start</string>
+    <string name="stopwatch_pause">Pause</string>
+    <string name="stopwatch_reset">Reset</string>
 
     <!-- Onboarding -->
     <string name="onboarding_get_started">Get Started</string>

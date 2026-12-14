@@ -6,6 +6,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.apep.todone.ToDoneApplication
 import com.apep.todone.clock.ClockViewModel
+import com.apep.todone.clock.StopwatchViewModel
 import com.apep.todone.focus.FocusViewModel
 import com.apep.todone.focus.PomodoroViewModel
 import com.apep.todone.focus.TimerViewModel
@@ -27,12 +28,13 @@ val ToDoneViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
     initializer { AppViewModel(application().container.onboardingRepository) }
     initializer { TasksViewModel(application().container.taskRepository) }
     initializer { NewTaskViewModel(application().container.taskRepository) }
-    initializer { ClockViewModel() }
     initializer {
         FocusViewModel(application().container.taskRepository, application().container.presetRepository)
     }
     initializer { TimerViewModel(application().container.elapsedTimeSource) }
     initializer { PomodoroViewModel(application().container.elapsedTimeSource) }
+    initializer { ClockViewModel(application().container.clockSource) }
+    initializer { StopwatchViewModel(application().container.clockSource) }
 }
 
 /** Factory for an [EditTaskViewModel] bound to the task with [taskId]. */
