@@ -1,3 +1,133 @@
 <resources>
     <string name="app_name">ToDone</string>
+
+    <!-- Top level navigation -->
+    <string name="nav_tasks_title">My Tasks</string>
+    <string name="nav_tasks_short">Tasks</string>
+    <string name="nav_clock_title">Clock</string>
+    <string name="nav_clock_short">Clock</string>
+    <string name="nav_focus_title">Focus</string>
+    <string name="nav_focus_short">Focus</string>
+
+    <!-- Placeholder content -->
+    <string name="tasks_empty">Nothing to do yet</string>
+
+    <!-- Tasks -->
+    <string name="tasks_add">Add Task</string>
+    <string name="tasks_select_all">Select All</string>
+    <string name="tasks_deselect_all">Deselect All</string>
+    <string name="tasks_delete">Delete</string>
+    <string name="tasks_selected_count">%1$d selected</string>
+    <string name="task_dialog_label_hint">Task label</string>
+    <string name="task_dialog_description_hint">Description (optional)</string>
+    <string name="task_dialog_close">Close</string>
+    <string name="task_dialog_edit">Edit Task</string>
+    <string name="task_dialog_focus">Focus Task</string>
+    <string name="task_dialog_non_recurring">Non Recurring*</string>
+    <string name="task_dialog_recurring_daily">Daily*</string>
+    <string name="task_dialog_recurring_weekly">Weekly*</string>
+    <string name="task_dialog_recurring_monthly">Monthly*</string>
+    <string name="task_dialog_auto_delete_off">Auto delete off**</string>
+    <string name="task_dialog_auto_delete_on">Auto delete on**</string>
+    <string name="task_dialog_mark_prefix">Mark As </string>
+    <string name="task_dialog_important">IMPORTANT</string>
+    <string name="task_dialog_unimportant">UN - IMPORTANT</string>
+    <string name="task_dialog_mark_done">Mark As Done</string>
+    <string name="task_dialog_mark_not_done">Mark As Not Done</string>
+    <string name="task_dialog_add">Add Task</string>
+    <string name="task_dialog_save">Save Changes</string>
+    <string name="task_dialog_delete">Delete Task</string>
+    <string name="task_dialog_footnote_recurring">*Recurring tasks automatically add the task to pending list after a period of time which can be set, hold the recurring button to set the repetition period.</string>
+    <string name="task_dialog_footnote_auto_delete">**Tasks with auto delete on are deleted automatically after 24 hours, recurring tasks are automatically set to auto delete off.</string>
+    <string name="task_icon_important">Important</string>
+    <string name="task_icon_recurring">Recurring</string>
+    <string name="task_icon_auto_delete">Auto delete</string>
+    <string name="task_discard_title">Are you sure you want to cancel ?</string>
+    <string name="task_discard_return">No, Return</string>
+    <string name="task_discard_confirm">Yes, Cancel</string>
+    <plurals name="task_delete_title">
+        <item quantity="one">Delete this task?</item>
+        <item quantity="other">Delete these %1$d tasks?</item>
+    </plurals>
+    <string name="task_delete_confirm">Yes, Delete</string>
+
+    <!-- Focus -->
+    <string name="focus_step1_title">Step 1:</string>
+    <string name="focus_step1_body">Create new tasks or add pending tasks for the upcoming focus session.</string>
+    <string name="focus_add_task">Add task</string>
+    <string name="focus_edit_tasks">Edit Tasks</string>
+    <string name="focus_step2_title">Step 2:</string>
+    <string name="focus_step2_body">Select the type of timer you want to use. (Classic or Pomodoro)</string>
+    <string name="focus_classic_timer">Classic Timer</string>
+    <string name="focus_pomodoro_timer">Pomodoro Timer</string>
+    <string name="focus_step3_title">Step 3:</string>
+    <string name="focus_step3_body">Adjust your timer.</string>
+    <string name="focus_edit_timer">Edit Timer</string>
+    <string name="focus_edit_classic_timer">Edit Classic Timer</string>
+    <string name="focus_edit_pomodoro_timer">Edit Pomodoro Timer</string>
+    <string name="focus_my_presets">My Presets</string>
+    <string name="focus_go">Go !</string>
+    <string name="focus_hrs">hrs</string>
+    <string name="focus_min">min</string>
+    <string name="focus_sec">sec</string>
+    <string name="focus_per_set">/set</string>
+    <string name="focus_sets">sets</string>
+    <string name="focus_remove_preset">Remove preset</string>
+    <string name="focus_add_tasks_title">Add pending tasks</string>
+    <string name="focus_new_task_title">Create a task</string>
+    <string name="focus_new_task_hint">Enter task label</string>
+    <string name="focus_new_task_add">Add</string>
+    <string name="focus_proceed">Proceed</string>
+    <string name="focus_back">Back</string>
+    <string name="focus_no_pending_tasks">No pending tasks yet.</string>
+    <string name="focus_set_timer">Set Timer</string>
+    <string name="focus_save_preset">Add Preset</string>
+    <string name="focus_set_pomodoro">Set Pomodoro Timer</string>
+    <string name="focus_wizard_step">Step %1$d</string>
+    <string name="focus_wizard_work">Enter the duration of work (minutes).</string>
+    <string name="focus_wizard_short_break">Enter the duration of break between each work session (minutes).</string>
+    <string name="focus_wizard_long_break">Enter the duration of break between each work set (minutes).</string>
+    <string name="focus_wizard_sessions">Enter the number of work sessions in each set.</string>
+    <string name="focus_wizard_sets">Enter the number of sets you want to do.</string>
+    <string name="focus_run_set">Set: %1$s</string>
+    <string name="focus_run_session">Session: %1$s</string>
+    <string name="focus_run_break">Break: %1$s</string>
+    <string name="focus_run_focus">FOCUS</string>
+    <string name="focus_run_work">WORK</string>
+    <string name="focus_run_relax">RELAX</string>
+    <string name="focus_run_paused">PAUSED</string>
+    <string name="focus_run_time_up">TIME UP</string>
+    <string name="focus_run_pause">Pause</string>
+    <string name="focus_run_resume">Resume</string>
+    <string name="focus_run_stop">Stop</string>
+    <string name="focus_run_done">Done</string>
+    <string name="focus_run_progress">Progress</string>
+    <!-- Clock -->
+    <string name="clock_timezone_alert">Your time is not set to match your time zone. Tap to DISMISS this alert.</string>
+    <string name="clock_timezone_warning">Time zone does not match</string>
+    <string name="clock_fullscreen_hint">Press and hold to enter full screen, press and hold to bring it back</string>
+    <string name="clock_dim">Dim screen</string>
+    <string name="clock_palette">Change colour</string>
+    <string name="clock_mode_clock">Clock</string>
+    <string name="clock_mode_stopwatch">Stopwatch</string>
+    <string name="stopwatch_start">Start</string>
+    <string name="stopwatch_pause">Pause</string>
+    <string name="stopwatch_reset">Reset</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_1_title">Built to keep you on track.</string>
+    <string name="onboarding_1_body">Simple checklists with smart reminders baked in.</string>
+    <string name="onboarding_2_title">Time on your terms</string>
+    <string name="onboarding_2_body">A minimalist clean clock, stopwatch and timer, ready whenever you are.</string>
+    <string name="onboarding_3_title">Stay focused, on the clock</string>
+    <string name="onboarding_3_body">Cruise through your checklists with a simple timer or a pomodoro timer.</string>
+    <string name="onboarding_reminder_title">Reminder</string>
+    <string name="onboarding_reminder_body">Hey ! Don’t forget to take the dog for a walk.</string>
+    <string name="onboarding_task_dog">Take the dog for a walk</string>
+    <string name="onboarding_task_laundry">Do the laundry</string>
+    <string name="onboarding_task_physics">Finish physics homework</string>
+    <string name="onboarding_task_plants">Water the plants</string>
+    <string name="onboarding_task_chemistry">Finish chemistry homework</string>
+    <string name="onboarding_min">min</string>
 </resources>

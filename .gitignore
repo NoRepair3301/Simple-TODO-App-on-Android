@@ -1,15 +1,35 @@
+# Gradle / build output
 *.iml
-.gradle
-/local.properties
+.gradle/
+.kotlin/
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Android Studio / IDE
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+/.idea/markdown-exclusions.xml
+/.idea/misc.xml
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+
+# Signing / secrets
+*.jks
+*.keystore
+keystore.properties
+
+# AI tooling and scratch files (never committed)
+.claude/
+CLAUDE.md
+*.prompt.md
+prompts/
+.claude-notes/
+devlog/
