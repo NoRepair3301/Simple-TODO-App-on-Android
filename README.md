@@ -35,6 +35,8 @@ next to them in `docs/screenshots/`.
 | :---: | :---: | :---: | :---: | :---: |
 | ![Focus setup](docs/screenshots/design-focus-setup.png) | ![Classic timer](docs/screenshots/design-focus-classic.png) | ![Pomodoro](docs/screenshots/design-focus-pomodoro.png) | ![Work session](docs/screenshots/design-focus-run-work.png) | ![Break](docs/screenshots/design-focus-run-relax.png) |
 
+You can also visit the full design in figma [here](https://www.figma.com/design/8rCxqWWmcOn5s7QcIppCxL/ComposeApp?node-id=0-1&t=a8d7h8DLQgsb1BAM-1) (password : `1234`)
+
 ## Features
 
 - **Tasks**
