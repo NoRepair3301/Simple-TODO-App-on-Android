@@ -8,6 +8,18 @@ Built with Kotlin, Jetpack Compose and Material 3, following MVVM.
 
 ## Screenshots
 
+### Interactive design overview
+
+[![Design overview](docs/screenshots/design-overview.png)](docs/design-viewer.html)
+
+All 46 design screens laid out as on the Figma canvas, as a single pannable and zoomable page
+([`docs/design-viewer.html`](docs/design-viewer.html)). GitHub does not run HTML inside a README, so
+the image above is a static preview. To use the interactive viewer, download
+[`design-viewer.html`](docs/design-viewer.html) (or clone the repo) and open it in any browser:
+drag to pan, scroll or pinch to zoom, double-click to zoom in, press `0` to fit.
+
+### Screen by screen
+
 These are the Figma design references the screens were built from. Live screenshots can be added
 next to them in `docs/screenshots/`.
 
