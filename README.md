@@ -18,6 +18,8 @@ the image above is a static preview. To use the interactive viewer, download
 [`design-viewer.html`](docs/design-viewer.html) (or clone the repo) and open it in any browser:
 drag to pan, scroll or pinch to zoom, double-click to zoom in, press `0` to fit.
 
+You can also visit the full design in figma [here](https://www.figma.com/design/8rCxqWWmcOn5s7QcIppCxL/ComposeApp?node-id=0-1&t=a8d7h8DLQgsb1BAM-1) (password : `1234`)
+
 ### Screen by screen
 
 These are the Figma design references the screens were built from. Live screenshots can be added
@@ -46,8 +48,6 @@ next to them in `docs/screenshots/`.
 | Setup | Classic timer | Pomodoro | Work session | Break |
 | :---: | :---: | :---: | :---: | :---: |
 | ![Focus setup](docs/screenshots/design-focus-setup.png) | ![Classic timer](docs/screenshots/design-focus-classic.png) | ![Pomodoro](docs/screenshots/design-focus-pomodoro.png) | ![Work session](docs/screenshots/design-focus-run-work.png) | ![Break](docs/screenshots/design-focus-run-relax.png) |
-
-You can also visit the full design in figma [here](https://www.figma.com/design/8rCxqWWmcOn5s7QcIppCxL/ComposeApp?node-id=0-1&t=a8d7h8DLQgsb1BAM-1) (password : `1234`)
 
 ## Features
 
